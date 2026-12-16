@@ -1,3 +1,5 @@
+#![allow(dead_code, unused_imports, unused_variables)]
+
 use grid_vec::{CursorMut, Grid};
 use util::*;
 

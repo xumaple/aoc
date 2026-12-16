@@ -132,7 +132,7 @@ impl<'a, T> PositionPtr<T> {
 
     pub fn get_val(&self) -> &T {
         let grid = self.grid.unwrap();
-        unsafe { &(*grid)[self.clone()] }
+        unsafe { &(&(*grid))[self.clone()] }
     }
 
     fn is_within_range(x: usize, y: usize, grid: Option<*const Grid<T>>) -> bool {

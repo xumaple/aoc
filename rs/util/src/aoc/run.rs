@@ -12,6 +12,10 @@ pub enum Year {
     Y22,
     Y23,
     Y24,
+    Y25,
+    Y26,
+    Y27,
+    Y28,
 }
 
 impl Year {
@@ -20,6 +24,10 @@ impl Year {
             Year::Y22 => "22",
             Year::Y23 => "23",
             Year::Y24 => "24",
+            Year::Y25 => "25",
+            Year::Y26 => "26",
+            Year::Y27 => "27",
+            Year::Y28 => "28",
         }
     }
 
@@ -60,6 +68,10 @@ impl FromStr for Year {
             "22" => Ok(Year::Y22),
             "23" => Ok(Year::Y23),
             "24" => Ok(Year::Y24),
+            "25" => Ok(Year::Y25),
+            "26" => Ok(Year::Y26),
+            "27" => Ok(Year::Y27),
+            "28" => Ok(Year::Y28),
             _ => {
                 println!("Unable to parse {s} into `Day`");
                 Err(E::ParseError)

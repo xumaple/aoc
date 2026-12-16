@@ -27,7 +27,7 @@ impl FromStr for Directions {
 }
 
 impl Directions {
-    pub fn iter(&self) -> std::slice::Iter<Choice> {
+    pub fn iter(&self) -> std::slice::Iter<'_, Choice> {
         self.0.iter()
     }
 }

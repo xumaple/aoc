@@ -25,7 +25,7 @@ impl<T: GraphCursor> Cursor<T> {
     }
 
     pub fn val(&self) -> &T {
-        unsafe { &(*self.graph).values.get(self.index).unwrap() }
+        unsafe { &(&(*self.graph).values).get(self.index).unwrap() }
     }
 
     pub fn connected_indices(&self) -> impl Iterator<Item = usize> {
@@ -62,11 +62,11 @@ impl<T: GraphCursor> CursorMut<T> {
     }
 
     pub fn val(&self) -> &T {
-        unsafe { &(*self.graph).values.get(self.index).unwrap() }
+        unsafe { &(&(*self.graph).values).get(self.index).unwrap() }
     }
 
     pub fn val_mut(&mut self) -> &mut T {
-        unsafe { &mut (*self.graph).values[self.index] }
+        unsafe { &mut (&mut (*self.graph).values)[self.index] }
     }
 
     pub fn connected_indices(&self) -> impl Iterator<Item = usize> {

@@ -270,7 +270,7 @@ impl<T> Pointer<T> for Cursor<T> {
     }
 
     fn val(&self) -> &T {
-        unsafe { &(*self.grid)[self.index] }
+        unsafe { &(&(*self.grid))[self.index] }
     }
 
     fn to_enumerated_tuple(&self) -> (Position, T)
@@ -306,7 +306,7 @@ impl<T> Pointer<T> for CursorMut<T> {
     }
 
     fn val(&self) -> &T {
-        unsafe { &(*self.grid)[self.index] }
+        unsafe { &(&(*self.grid))[self.index] }
     }
 
     fn to_enumerated_tuple(&self) -> (Position, T)
@@ -319,7 +319,7 @@ impl<T> Pointer<T> for CursorMut<T> {
 
 impl<T> PointerMut<T> for CursorMut<T> {
     fn val_mut(&mut self) -> &mut T {
-        unsafe { &mut (*self.grid)[self.index] }
+        unsafe { &mut (&mut (*self.grid))[self.index] }
     }
 }
 

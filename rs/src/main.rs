@@ -1,6 +1,5 @@
 #![feature(iter_array_chunks)]
 #![feature(iterator_try_reduce)]
-#![feature(pattern)]
 
 use aoc_proc::{get_all_runs, run};
 use util::aoc::*;
@@ -10,6 +9,7 @@ use util::NulBoxError;
 mod y22;
 mod y23;
 mod y24;
+mod y26;
 
 fn main() -> NulBoxError {
     let args = CliArgs::parse();

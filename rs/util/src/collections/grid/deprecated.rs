@@ -31,11 +31,11 @@ impl<T> Grid<T> {
         self.0[0].len()
     }
 
-    pub fn iter_rows(&self) -> std::slice::Iter<Vec<T>> {
+    pub fn iter_rows(&self) -> std::slice::Iter<'_, Vec<T>> {
         self.0.iter()
     }
 
-    pub fn iter_rows_mut(&mut self) -> std::slice::IterMut<Vec<T>> {
+    pub fn iter_rows_mut(&mut self) -> std::slice::IterMut<'_, Vec<T>> {
         self.0.iter_mut()
     }
 
