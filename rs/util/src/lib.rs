@@ -92,24 +92,34 @@ impl_unsafe_from!(&str);
 
 impl<A> UnsafeFrom<char> for A
 where
-    A: Number + TryFrom<char> + Sub<A, Output = A>,
+    A: Number,
 {
     fn ufrom(input: char) -> Self {
-        match A::try_from(input) {
-            Ok(v) => v - A::from(0x30).unwrap(),
-            Err(_) => panic!(
-                "Unable to parse value: {} from type: {} to type: {}",
-                input,
-                type_name::<char>(),
-                type_name::<A>(),
-            ),
-        }
+        input.to_digit(10).unwrap().uinton()
     }
 }
+
+// impl<A> UnsafeFrom<Option<char>> for A
+// where
+//     A: Number,
+// {
+//     fn ufrom(input: Option<char>) -> Self {
+//         Self::ufrom(input.unwrap())
+//     }
+// }
 
 impl UnsafeFrom<char> for char {
     fn ufrom(input: char) -> Self {
         input
+    }
+}
+
+impl<A, B> UnsafeFrom<Option<A>> for B
+where
+    B: UnsafeFrom<A>,
+{
+    fn ufrom(input: Option<A>) -> Self {
+        input.unwrap().uinto()
     }
 }
 
