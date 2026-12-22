@@ -42,6 +42,9 @@ mod test_b {
 
     #[test]
     fn offical() {
-        assert_eq!(run(read("src/y26/d01/input.txt").unwrap()).unwrap(), 0);
+        assert_eq!(
+            run(read("src/y26/d01/input.txt").unwrap()).unwrap(),
+            136550880
+        );
     }
 }

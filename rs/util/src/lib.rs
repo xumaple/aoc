@@ -12,7 +12,7 @@ pub use regex::Regex;
 pub use std::borrow::{Borrow, BorrowMut};
 pub use std::cell::RefCell;
 pub use std::cell::{Ref, RefMut};
-pub use std::cmp::{Eq, Ord, Ordering, PartialEq, PartialOrd};
+pub use std::cmp::{Eq, Ord, Ordering, PartialEq, PartialOrd, Reverse};
 pub use std::collections::{
     BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, LinkedList, VecDeque,
 };
@@ -28,6 +28,8 @@ pub use std::path::Path;
 pub use std::rc::Rc;
 pub use std::str::pattern::Pattern;
 pub use std::sync::Arc;
+pub use strum;
+pub use strum::EnumCount;
 
 pub mod algorithm;
 pub mod aoc;
