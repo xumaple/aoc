@@ -129,7 +129,7 @@ impl RaceTrack {
             })
             .filter_map(move |(x, y)| {
                 // println!("{x} {y}");
-                cs.move_pos(SignedPosition::new(x, y)).and_then(|new_cs| {
+                cs.move_pos(PositionOffset::new(x, y)).and_then(|new_cs| {
                     // println!(
                     //     "new_score {:?} at {:?}",
                     //     cs.val().get_path_score(),

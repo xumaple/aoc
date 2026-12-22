@@ -276,7 +276,7 @@ impl<T: Default> Directional for Cursor<T> {
             .map(|pos| Self::new(pos, self.grid))
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         let new_index = self.index + dist;
         unsafe {
             (*self.grid)
@@ -299,7 +299,7 @@ impl<T: Default> Directional for CursorMut<T> {
             .map(|pos| Self::new(pos, self.grid))
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         let new_index = self.index + dist;
         unsafe {
             (*self.grid)
@@ -346,9 +346,9 @@ impl<T: Default> From<CursorMut<T>> for Cursor<T> {
     }
 }
 
-impl<T: Default> Add<SignedPosition> for CursorMut<T> {
+impl<T: Default> Add<PositionOffset> for CursorMut<T> {
     type Output = Self;
-    fn add(mut self, rhs: SignedPosition) -> Self::Output {
+    fn add(mut self, rhs: PositionOffset) -> Self::Output {
         let new_pos = rhs + self.index;
         // println!("{} {}", self.len() as isize, self.width() as isize);
         // println!("new_pos: {new_pos:?}; %= ({}, {})", new_pos.x.rem_euclid(self.len() as isize), new_pos.y.rem_euclid(self.width() as isize));

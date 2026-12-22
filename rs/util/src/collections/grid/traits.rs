@@ -58,6 +58,12 @@ pub trait Pointer<T>: Copy + Clone + Directional {
     fn to_enumerated_tuple(&self) -> (Position, T)
     where
         T: Clone;
+    fn matches(self, other: Self) -> bool
+    where
+        T: PartialEq,
+    {
+        self.val() == other.val()
+    }
 }
 
 pub trait PointerMut<T>: Pointer<T> {

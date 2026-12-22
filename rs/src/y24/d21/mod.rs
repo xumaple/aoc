@@ -85,14 +85,14 @@ impl KeyPadSpace for ArrowSpace {
 
 struct KeyPad<T: KeyPadSpace> {
     grid: Grid<T>,
-    positions: HashMap<T, SignedPosition>,
-    ptr: SignedPosition,
+    positions: HashMap<T, PositionOffset>,
+    ptr: PositionOffset,
     dp: HashMap<String, IntType>,
     inner: Option<Box<KeyPad<ArrowSpace>>>,
 }
 
 impl<T: KeyPadSpace + Clone + Eq> KeyPad<T> {
-    fn new_from_grid(grid: Grid<T>, ptr: SignedPosition, layer: u8, depth: u8) -> Self {
+    fn new_from_grid(grid: Grid<T>, ptr: PositionOffset, layer: u8, depth: u8) -> Self {
         let positions = grid
             .iter_flat()
             .map(|cs| {
@@ -126,8 +126,8 @@ impl<T: KeyPadSpace + Clone + Eq> KeyPad<T> {
 
     fn type_arrow_pad(
         &mut self,
-        shift: SignedPosition,
-        start_pos: SignedPosition,
+        shift: PositionOffset,
+        start_pos: PositionOffset,
     ) -> Option<IntType> {
         if let Some(ref mut inner) = self.inner {
             let cs = self.grid.cursor(start_pos.into());
@@ -167,7 +167,7 @@ impl KeyPad<NumSpace> {
     pub fn new(depth: u8) -> Self {
         Self::new_from_grid(
             "789\n456\n123\n 0A".parse().unwrap(),
-            SignedPosition::new(3, 2),
+            PositionOffset::new(3, 2),
             0,
             depth,
         )
@@ -185,7 +185,7 @@ impl KeyPad<ArrowSpace> {
     pub fn new(layer: u8, depth: u8) -> Self {
         Self::new_from_grid(
             " ^A\n<v>".parse().unwrap(),
-            SignedPosition::new(0, 2),
+            PositionOffset::new(0, 2),
             layer,
             depth,
         )

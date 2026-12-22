@@ -1,5 +1,5 @@
-use super::{Position, PositionPtr, SignedPosition};
-use std::ops::{Add, AddAssign, Mul, Sub};
+use super::{Position, PositionOffset, PositionPtr};
+use std::ops::{Add, AddAssign, Mul, MulAssign, Sub};
 
 impl Sub for Position {
     type Output = Self;
@@ -124,7 +124,7 @@ impl<T> AddAssign<Position> for PositionPtr<T> {
     }
 }
 
-impl Add for SignedPosition {
+impl Add for PositionOffset {
     type Output = Self;
 
     fn add(self, rhs: Self) -> Self::Output {
@@ -135,14 +135,14 @@ impl Add for SignedPosition {
     }
 }
 
-impl AddAssign for SignedPosition {
+impl AddAssign for PositionOffset {
     fn add_assign(&mut self, rhs: Self) {
         self.x = self.x.wrapping_add(rhs.x);
         self.y = self.y.wrapping_add(rhs.y);
     }
 }
 
-impl Add<Position> for SignedPosition {
+impl Add<Position> for PositionOffset {
     type Output = Self;
     fn add(mut self, rhs: Position) -> Self::Output {
         self.x += rhs.x as isize;
@@ -151,7 +151,7 @@ impl Add<Position> for SignedPosition {
     }
 }
 
-impl Sub for SignedPosition {
+impl Sub for PositionOffset {
     type Output = Self;
 
     fn sub(self, rhs: Self) -> Self::Output {
@@ -162,12 +162,29 @@ impl Sub for SignedPosition {
     }
 }
 
-impl Mul<isize> for SignedPosition {
+impl Mul<isize> for PositionOffset {
     type Output = Self;
     fn mul(mut self, rhs: isize) -> Self::Output {
         self.x *= rhs;
         self.y *= rhs;
         self
+    }
+}
+
+impl MulAssign<isize> for PositionOffset {
+    fn mul_assign(&mut self, rhs: isize) {
+        self.x *= rhs;
+        self.y *= rhs;
+    }
+}
+
+impl Mul<PositionOffset> for isize {
+    type Output = PositionOffset;
+
+    fn mul(self, mut rhs: PositionOffset) -> Self::Output {
+        rhs.x *= self;
+        rhs.y *= self;
+        rhs
     }
 }
 
@@ -180,9 +197,9 @@ fn add_i_to_usize(u: usize, mut i: isize) -> usize {
     }
 }
 
-impl Add<SignedPosition> for Position {
+impl Add<PositionOffset> for Position {
     type Output = Self;
-    fn add(self, rhs: SignedPosition) -> Self::Output {
+    fn add(self, rhs: PositionOffset) -> Self::Output {
         Self {
             x: add_i_to_usize(self.x, rhs.x),
             y: add_i_to_usize(self.y, rhs.y),

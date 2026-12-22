@@ -10,12 +10,12 @@ struct Robot {
     max_x: usize,
     max_y: usize,
     pos: Position,
-    v: SignedPosition,
+    v: PositionOffset,
 }
 
-impl Add<SignedPosition> for Robot {
+impl Add<PositionOffset> for Robot {
     type Output = Self;
-    fn add(mut self, rhs: SignedPosition) -> Self::Output {
+    fn add(mut self, rhs: PositionOffset) -> Self::Output {
         let new_pos = rhs + self.pos;
         // println!("{} {}", self.len() as isize, self.width() as isize);
         // println!("new_pos: {new_pos:?}; %= ({}, {})", new_pos.x.rem_euclid(self.len() as isize), new_pos.y.rem_euclid(self.width() as isize));

@@ -19,8 +19,12 @@ impl Position {
         abs_diff(self.x, other.x) + abs_diff(self.y, other.y)
     }
 
-    pub fn as_signed(&self) -> SignedPosition {
+    pub fn as_offset(&self) -> PositionOffset {
         (*self).into()
+    }
+
+    pub fn offset_from(&self, other: Self) -> PositionOffset {
+        self.as_offset() - other.as_offset()
     }
 }
 
@@ -50,7 +54,7 @@ impl Directional for Position {
         }
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         Some(*self + dist)
     }
 
@@ -195,24 +199,31 @@ impl From<(usize, usize)> for Position {
 }
 
 #[derive(Copy, Clone, Default, PartialEq, Eq, Hash)]
-pub struct SignedPosition {
+pub struct PositionOffset {
     pub x: isize,
     pub y: isize,
 }
 
-impl SignedPosition {
+impl PositionOffset {
     pub fn new(x: isize, y: isize) -> Self {
         Self { x, y }
     }
+
+    pub fn transpose(&self) -> Self {
+        Self {
+            x: self.y,
+            y: self.x,
+        }
+    }
 }
 
-impl Debug for SignedPosition {
+impl Debug for PositionOffset {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "({}, {})", self.x, self.y)
     }
 }
 
-impl Directional for SignedPosition {
+impl Directional for PositionOffset {
     type Err = E;
     fn next(&self, dir: Direction) -> Option<Self> {
         match dir {
@@ -223,7 +234,7 @@ impl Directional for SignedPosition {
         }
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         Some(*self + dist)
     }
 
@@ -232,7 +243,7 @@ impl Directional for SignedPosition {
     }
 }
 
-impl From<(isize, isize)> for SignedPosition {
+impl From<(isize, isize)> for PositionOffset {
     fn from(value: (isize, isize)) -> Self {
         Self {
             x: value.0,
@@ -241,7 +252,7 @@ impl From<(isize, isize)> for SignedPosition {
     }
 }
 
-impl From<Position> for SignedPosition {
+impl From<Position> for PositionOffset {
     fn from(value: Position) -> Self {
         Self {
             x: value.x.uinton(),
@@ -250,11 +261,22 @@ impl From<Position> for SignedPosition {
     }
 }
 
-impl From<SignedPosition> for Position {
-    fn from(value: SignedPosition) -> Self {
+impl From<PositionOffset> for Position {
+    fn from(value: PositionOffset) -> Self {
         Self {
             x: value.x.uinton(),
             y: value.y.uinton(),
+        }
+    }
+}
+
+impl From<Direction> for PositionOffset {
+    fn from(value: Direction) -> Self {
+        match value {
+            Direction::U => Self::new(-1, 0),
+            Direction::D => Self::new(1, 0),
+            Direction::L => Self::new(0, -1),
+            Direction::R => Self::new(0, 1),
         }
     }
 }

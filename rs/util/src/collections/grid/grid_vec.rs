@@ -88,9 +88,11 @@ impl<T> GridTrait<T> for Grid<T> {
         CursorMut::new(index, self)
     }
 
+    #[allow(refining_impl_trait)]
     fn iter_rows(
         &self,
-    ) -> impl DoubleEndedIterator<Item = impl DoubleEndedIterator<Item = Self::Cursor>> {
+    ) -> impl DoubleEndedIterator<Item = impl DoubleEndedIterator<Item = Self::Cursor> + Clone> + Clone
+    {
         (0..self.len()).into_iter().map(move |x| {
             (0..self.width())
                 .into_iter()
@@ -332,7 +334,7 @@ impl<T> Directional for Cursor<T> {
             .map(|pos| Cursor::new(pos, self.grid))
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         let new_index = self.index + dist;
         unsafe {
             (*self.grid)
@@ -355,7 +357,7 @@ impl<T> Directional for CursorMut<T> {
             .map(|pos| CursorMut::new(pos, self.grid))
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         let new_index = self.index + dist;
         unsafe {
             (*self.grid)

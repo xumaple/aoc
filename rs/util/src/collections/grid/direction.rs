@@ -2,7 +2,7 @@ use crate::{PartialEq, UnsafeFrom, UnsafeInto};
 use num_derive::FromPrimitive;
 use num_traits::FromPrimitive;
 
-use super::SignedPosition;
+use super::PositionOffset;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, FromPrimitive)]
 pub enum Direction {
@@ -57,7 +57,7 @@ impl UnsafeFrom<u8> for Direction {
 pub trait Directional: Sized {
     type Err: Default;
     fn next(&self, dir: Direction) -> Option<Self>;
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self>;
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self>;
     fn step(&mut self, dir: Direction) -> Result<&mut Self, Self::Err> {
         match self.next(dir) {
             Some(new_self) => {
@@ -90,12 +90,20 @@ pub trait Directional: Sized {
     //     F: FnMut(Self) -> R,
     // {}
 
-    fn exists_and_matches<F>(&self, dir: Direction, matches: F) -> bool
+    fn exists_and_matches_step<F>(&self, dir: Direction, matches: F) -> bool
     where
         Self: Copy,
         F: Fn(Self, Self) -> bool,
     {
-        self.next(dir)
+        self.exists_and_matches(dir.into(), matches)
+    }
+
+    fn exists_and_matches<F>(&self, offset: PositionOffset, matches: F) -> bool
+    where
+        Self: Copy,
+        F: Fn(Self, Self) -> bool,
+    {
+        self.move_pos(offset)
             .is_some_and(|new_self| matches(*self, new_self))
     }
 }

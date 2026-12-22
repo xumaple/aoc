@@ -84,12 +84,12 @@ impl CheckSidesCalculation for Sides {
         empty_in_dirs
             .iter()
             .map(
-                |dir| match cs.exists_and_matches(dir.turn_L(), Self::matches) {
+                |dir| match cs.exists_and_matches_step(dir.turn_L(), Self::matches) {
                     true => {
                         if cs
                             .next(dir.turn_L())
                             .unwrap()
-                            .exists_and_matches(*dir, Self::matches)
+                            .exists_and_matches_step(*dir, Self::matches)
                         {
                             1
                         } else {

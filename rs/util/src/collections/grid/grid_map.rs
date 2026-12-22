@@ -380,7 +380,7 @@ impl<T> Directional for Cursor<T> {
             .map(|pos| Cursor::new(pos, self.grid))
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         let new_index = self.index + dist;
         unsafe {
             (*self.grid)
@@ -403,7 +403,7 @@ impl<T> Directional for CursorMut<T> {
             .map(|pos| CursorMut::new(pos, self.grid))
     }
 
-    fn move_pos(&self, dist: SignedPosition) -> Option<Self> {
+    fn move_pos(&self, dist: PositionOffset) -> Option<Self> {
         let new_index = self.index + dist;
         unsafe {
             (*self.grid)
