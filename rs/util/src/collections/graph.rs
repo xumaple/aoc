@@ -82,7 +82,7 @@ impl<T: GraphCursor> CursorMut<T> {
 #[derive(Debug)]
 pub struct UndirectedGraph<T: GraphCursor> {
     pub values: Vec<T>,
-    edges: MultiMap<usize, usize>,
+    pub edges: MultiMap<usize, usize>,
     node_indices: HashMap<T, usize>,
 }
 
